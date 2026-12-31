@@ -93,13 +93,13 @@ Follow these simple steps to view the project locally:
 1. **Clone the Repository:**
 
 ```bash
-   git clone https://github.com/iqbolshoh/frontend-restaurant-website.git
+   git clone https://github.com/iqbolshoh/html-restaurant-website.git
 ```
 
 2. **Navigate to the Directory:**
 
 ```bash
-   cd frontend-restaurant-website
+   cd html-restaurant-website
 ```
 
 3. **Run the Project:**
