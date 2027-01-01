@@ -156,7 +156,7 @@
                         class="hover:text-primary transition-colors duration-300 border-b-2 border-transparent hover:border-primary pb-1">Reservation</a>
 
                     <!-- Theme Toggle Button for Desktop -->
-                    <button id="themeToggleBtn"
+                    <button id="themeToggleBtn" type="button" aria-label="Toggle dark mode"
                         class="ml-4 p-2 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary">
                         <i id="themeIcon" class="fa-solid fa-moon text-xl text-gray-700 dark:text-gray-300"></i>
                     </button>
@@ -164,11 +164,11 @@
 
                 <!-- Mobile Menu Controls -->
                 <div class="md:hidden flex items-center gap-3">
-                    <button id="themeToggleBtnMobile"
+                    <button id="themeToggleBtnMobile" type="button" aria-label="Toggle dark mode"
                         class="p-2 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-all duration-300">
                         <i id="themeIconMobile" class="fa-solid fa-moon text-xl text-gray-700 dark:text-gray-300"></i>
                     </button>
-                    <button id="mobileMenuBtn" class="text-gray-700 dark:text-gray-300 focus:outline-none">
+                    <button id="mobileMenuBtn" type="button" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false" class="text-gray-700 dark:text-gray-300 focus:outline-none">
                         <i class="fa-solid fa-bars text-2xl"></i>
                     </button>
                 </div>
@@ -189,7 +189,7 @@
     <!-- Hero Section -->
     <section id="home"
         class="relative pt-20 flex content-center items-center justify-center min-h-screen overflow-hidden">
-        <div class="absolute top-0 w-full h-full bg-center bg-cover bg-fixed"
+        <div class="absolute top-0 w-full h-full bg-center bg-cover md:bg-fixed"
             style="background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
             <span class="w-full h-full absolute bg-black/75"></span>
         </div>
@@ -224,11 +224,11 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                 <div class="relative">
                     <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
-                        alt="Chef crafting a dish"
+                        alt="Grilled steak with fries"
                         class="rounded-2xl shadow-2xl hover-scale w-full object-cover h-[500px]">
                     <div
                         class="absolute -bottom-6 -right-6 bg-primary text-white p-6 rounded-xl shadow-xl hidden lg:block">
-                        <p class="text-3xl font-bold font-display">18+</p>
+                        <p class="text-3xl font-bold font-display">14+</p>
                         <p class="text-sm">Years of Excellence</p>
                     </div>
                 </div>
@@ -273,22 +273,25 @@
             </div>
 
             <!-- Menu Navigation Tabs -->
-            <div class="flex justify-center space-x-6 mb-12 text-sm font-semibold">
-                <button class="px-5 py-2 bg-primary text-white rounded-full">Starters</button>
-                <button
-                    class="px-5 py-2 bg-gray-200 dark:bg-gray-800 rounded-full hover:bg-primary hover:text-white transition">Main
-                    Course</button>
-                <button
-                    class="px-5 py-2 bg-gray-200 dark:bg-gray-800 rounded-full hover:bg-primary hover:text-white transition">Desserts</button>
+            <div class="flex flex-wrap justify-center gap-3 mb-12 text-sm font-semibold" role="group" aria-label="Menu categories">
+                <button type="button" data-menu-filter="all" aria-pressed="true"
+                    class="menu-tab px-5 py-2 rounded-full transition">All</button>
+                <button type="button" data-menu-filter="starters" aria-pressed="false"
+                    class="menu-tab px-5 py-2 rounded-full transition">Starters</button>
+                <button type="button" data-menu-filter="mains" aria-pressed="false"
+                    class="menu-tab px-5 py-2 rounded-full transition">Main Course</button>
+                <button type="button" data-menu-filter="desserts" aria-pressed="false"
+                    class="menu-tab px-5 py-2 rounded-full transition">Desserts</button>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            <div id="menuGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
                 <!-- Dish Component -->
                 <div
+                    data-category="starters"
                     class="bg-white dark:bg-dark-card rounded-2xl shadow-xl overflow-hidden hover-scale menu-item-border">
                     <div class="relative">
-                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                            alt="Healthy Salad" class="w-full h-56 object-cover">
+                        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Citrus Garden Salad" class="w-full h-56 object-cover">
                         <span
                             class="absolute top-3 right-3 bg-primary text-white text-xs px-3 py-1 rounded-full">Popular</span>
                     </div>
@@ -304,9 +307,10 @@
 
                 <!-- Dish Component -->
                 <div
+                    data-category="mains"
                     class="bg-white dark:bg-dark-card rounded-2xl shadow-xl overflow-hidden hover-scale menu-item-border">
-                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                        alt="Pizza" class="w-full h-56 object-cover">
+                    <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Truffle Margherita" class="w-full h-56 object-cover">
                     <div class="p-7">
                         <div class="flex justify-between items-center mb-3">
                             <h3 class="text-2xl font-bold font-display">Truffle Margherita</h3>
@@ -319,9 +323,10 @@
 
                 <!-- Dish Component -->
                 <div
+                    data-category="mains"
                     class="bg-white dark:bg-dark-card rounded-2xl shadow-xl overflow-hidden hover-scale menu-item-border">
-                    <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                        alt="Steak" class="w-full h-56 object-cover">
+                    <img src="https://images.unsplash.com/photo-1558030006-450675393462?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Wagyu Ribeye" class="w-full h-56 object-cover">
                     <div class="p-7">
                         <div class="flex justify-between items-center mb-3">
                             <h3 class="text-2xl font-bold font-display">Wagyu Ribeye</h3>
@@ -334,9 +339,10 @@
 
                 <!-- Dish Component -->
                 <div
+                    data-category="mains"
                     class="bg-white dark:bg-dark-card rounded-2xl shadow-xl overflow-hidden hover-scale menu-item-border">
-                    <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                        alt="Salmon" class="w-full h-56 object-cover">
+                    <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Herb Crusted Salmon" class="w-full h-56 object-cover">
                     <div class="p-7">
                         <div class="flex justify-between items-center mb-3">
                             <h3 class="text-2xl font-bold font-display">Herb Crusted Salmon</h3>
@@ -349,9 +355,10 @@
 
                 <!-- Dish Component -->
                 <div
+                    data-category="desserts"
                     class="bg-white dark:bg-dark-card rounded-2xl shadow-xl overflow-hidden hover-scale menu-item-border">
-                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                        alt="Dessert" class="w-full h-56 object-cover">
+                    <img src="https://images.unsplash.com/photo-1624353365286-3f8d62daad51?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Chocolate Lava Cake" class="w-full h-56 object-cover">
                     <div class="p-7">
                         <div class="flex justify-between items-center mb-3">
                             <h3 class="text-2xl font-bold font-display">Chocolate Lava Cake</h3>
@@ -364,9 +371,10 @@
 
                 <!-- Dish Component -->
                 <div
+                    data-category="mains"
                     class="bg-white dark:bg-dark-card rounded-2xl shadow-xl overflow-hidden hover-scale menu-item-border">
-                    <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                        alt="Pasta" class="w-full h-56 object-cover">
+                    <img src="https://images.unsplash.com/photo-1587740908075-9e245070dfaa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Lobster Ravioli" class="w-full h-56 object-cover">
                     <div class="p-7">
                         <div class="flex justify-between items-center mb-3">
                             <h3 class="text-2xl font-bold font-display">Lobster Ravioli</h3>
@@ -470,36 +478,36 @@
                 <form class="space-y-8" id="reservationForm">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                         <div>
-                            <label class="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-300">Full
+                            <label for="resName" class="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-300">Full
                                 Name</label>
-                            <input type="text" required
+                            <input type="text" id="resName" name="name" autocomplete="name" required
                                 class="w-full px-5 py-4 rounded-xl border dark:border-gray-700 bg-white dark:bg-gray-800 focus:ring-2 focus:ring-primary outline-none transition"
                                 placeholder="John Doe">
                         </div>
                         <div>
-                            <label class="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-300">Phone
+                            <label for="resPhone" class="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-300">Phone
                                 Number</label>
-                            <input type="tel" required
+                            <input type="tel" id="resPhone" name="phone" autocomplete="tel" required
                                 class="w-full px-5 py-4 rounded-xl border dark:border-gray-700 bg-white dark:bg-gray-800 focus:ring-2 focus:ring-primary outline-none"
                                 placeholder="+1 234 567 8900">
                         </div>
                         <div>
-                            <label
+                            <label for="resDate"
                                 class="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-300">Date</label>
-                            <input type="date" required
+                            <input type="date" id="resDate" name="date" required
                                 class="w-full px-5 py-4 rounded-xl border dark:border-gray-700 bg-white dark:bg-gray-800 focus:ring-2 focus:ring-primary outline-none">
                         </div>
                         <div>
-                            <label
+                            <label for="resTime"
                                 class="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-300">Time</label>
-                            <input type="time" required
+                            <input type="time" id="resTime" name="time" required
                                 class="w-full px-5 py-4 rounded-xl border dark:border-gray-700 bg-white dark:bg-gray-800 focus:ring-2 focus:ring-primary outline-none">
                         </div>
                     </div>
                     <div>
-                        <label class="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-300">Number of
+                        <label for="resGuests" class="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-300">Number of
                             Guests</label>
-                        <select required
+                        <select id="resGuests" name="guests" required
                             class="w-full px-5 py-4 rounded-xl border dark:border-gray-700 bg-white dark:bg-gray-800 focus:ring-2 focus:ring-primary outline-none">
                             <option>1 Person</option>
                             <option>2 People</option>
@@ -509,9 +517,9 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-300">Special
+                        <label for="resNotes" class="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-300">Special
                             Requests</label>
-                        <textarea rows="3" placeholder="Allergies, celebrations..."
+                        <textarea id="resNotes" name="notes" rows="3" placeholder="Allergies, celebrations..."
                             class="w-full px-5 py-4 rounded-xl border dark:border-gray-700 bg-white dark:bg-gray-800 focus:ring-2 focus:ring-primary outline-none"></textarea>
                     </div>
                     <button type="submit"
@@ -519,6 +527,19 @@
                         Confirm Reservation
                     </button>
                 </form>
+
+                <!-- Reservation Success Message -->
+                <div id="reservationSuccess" class="hidden text-center py-10" role="status" aria-live="polite">
+                    <div class="mx-auto mb-6 w-20 h-20 rounded-full bg-primary/15 flex items-center justify-center">
+                        <i class="fa-solid fa-circle-check text-5xl text-primary"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-3 text-gray-900 dark:text-white font-display">Thank you!</h3>
+                    <p id="reservationSuccessText" class="text-gray-600 dark:text-gray-400 mb-8"></p>
+                    <button type="button" id="reservationAgain"
+                        class="bg-primary hover:bg-orange-600 text-white font-semibold py-3 px-8 rounded-full transition duration-300">
+                        Make another reservation
+                    </button>
+                </div>
             </div>
         </div>
     </section>
@@ -573,7 +594,7 @@
     </footer>
 
     <!-- Back to Top Button -->
-    <button id="backToTop"
+    <button id="backToTop" type="button" aria-label="Back to top"
         class="hidden fixed bottom-8 right-8 bg-primary hover:bg-orange-600 text-white p-4 rounded-full shadow-2xl transition-all duration-300 focus:outline-none z-50">
         <i class="fa-solid fa-arrow-up text-xl"></i>
     </button>
@@ -629,14 +650,47 @@
                 // Mobile Menu Controller
                 if (mobileMenuBtn && mobileMenu) {
                     mobileMenuBtn.addEventListener('click', () => {
-                        mobileMenu.classList.toggle('hidden');
+                        const isOpen = !mobileMenu.classList.toggle('hidden');
+                        mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
                     });
 
                     mobileMenu.querySelectorAll('a').forEach(link => {
                         link.addEventListener('click', () => {
                             mobileMenu.classList.add('hidden');
+                            mobileMenuBtn.setAttribute('aria-expanded', 'false');
                         });
                     });
+                }
+
+                // Menu Category Filter
+                const menuTabs = document.querySelectorAll('[data-menu-filter]');
+                const menuCards = document.querySelectorAll('#menuGrid [data-category]');
+                const activeTabClasses = ['bg-primary', 'text-white'];
+                const idleTabClasses = ['bg-gray-200', 'dark:bg-gray-800', 'hover:bg-primary', 'hover:text-white'];
+
+                function showCategory(category) {
+                    menuTabs.forEach(tab => {
+                        const isActive = tab.dataset.menuFilter === category;
+                        tab.setAttribute('aria-pressed', String(isActive));
+                        tab.classList.remove(...(isActive ? idleTabClasses : activeTabClasses));
+                        tab.classList.add(...(isActive ? activeTabClasses : idleTabClasses));
+                    });
+                    menuCards.forEach(card => {
+                        card.classList.toggle('hidden', category !== 'all' && card.dataset.category !== category);
+                    });
+                }
+
+                menuTabs.forEach(tab => {
+                    tab.addEventListener('click', () => showCategory(tab.dataset.menuFilter));
+                });
+                showCategory('all');
+
+                // Block past dates in the booking form
+                const dateInput = document.getElementById('resDate');
+                if (dateInput) {
+                    const now = new Date();
+                    now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+                    dateInput.min = now.toISOString().slice(0, 10);
                 }
 
                 // Scroll-to-Top Button Visibility Manager
@@ -680,10 +734,24 @@
                 // Form Submission Handler Mockup
                 const reservationForm = document.getElementById('reservationForm');
                 if (reservationForm) {
+                    const successBox = document.getElementById('reservationSuccess');
+                    const successText = document.getElementById('reservationSuccessText');
+
                     reservationForm.addEventListener('submit', function (e) {
                         e.preventDefault();
-                        alert('Thank you for your reservation request! We will contact you shortly to confirm.');
+                        const data = new FormData(reservationForm);
+                        const name = String(data.get('name')).trim().split(/\s+/)[0];
+                        const date = new Date(data.get('date') + 'T00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+                        successText.textContent = `${name}, your table for ${data.get('guests').toLowerCase()} on ${date} at ${data.get('time')} is requested. We will call you shortly to confirm.`;
                         reservationForm.reset();
+                        reservationForm.classList.add('hidden');
+                        successBox.classList.remove('hidden');
+                    });
+
+                    document.getElementById('reservationAgain').addEventListener('click', () => {
+                        successBox.classList.add('hidden');
+                        reservationForm.classList.remove('hidden');
+                        document.getElementById('resName').focus();
                     });
                 }
             })();

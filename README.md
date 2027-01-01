@@ -29,9 +29,10 @@ One `index.html` file: **HTML + Tailwind CSS (CDN) + a little vanilla JavaScript
 - 🖼️ **Full-screen hero** with a dark photo overlay and two calls to action: *View Menu* and *Book a Table*.
 - 👨‍🍳 **Our Story** block with a dish photo, three highlights and a "years of excellence" badge.
 - 📋 **Signature menu:** six dish cards with photo, name, price and a short description.
+- 🗂 **Category filter:** *All*, *Starters*, *Main Course* and *Desserts* tabs show only the matching dishes.
 - 📷 **Gallery** of four restaurant photos with a soft zoom on hover.
 - ⭐ **Guest reviews** with star ratings.
-- 📅 **Table-booking form:** name, phone, date, time, number of guests and special requests, with required-field checks in the browser.
+- 📅 **Table-booking form:** name, phone, date, time, number of guests and special requests. Required fields are checked in the browser, past dates can't be picked, and a personal confirmation card replaces the form after sending.
 - 🌙 **Light / dark theme:** follows the system setting on the first visit, the choice is saved in `localStorage`.
 - 📱 **Responsive:** a hamburger menu on phones, one-column cards at 390 px.
 - 🎞️ **Scroll animations:** sections fade in as they enter the screen (`IntersectionObserver`), plus a *back to top* button.
@@ -52,9 +53,17 @@ One `index.html` file: **HTML + Tailwind CSS (CDN) + a little vanilla JavaScript
 | :---: | :---: |
 | ![Menu, light theme](./screenshots/menu.webp) | ![Menu, dark theme](./screenshots/menu-dark.webp) |
 
+| Menu filter: Main Course | Menu filter: Desserts |
+| :---: | :---: |
+| ![Main Course tab selected](./screenshots/menu-main.webp) | ![Desserts tab selected](./screenshots/menu-desserts.webp) |
+
 | Guest reviews | Book a table |
 | :---: | :---: |
 | ![Reviews section](./screenshots/testimonials.webp) | ![Reservation form](./screenshots/reservation.webp) |
+
+| Empty form sent: required-field hint | Booking confirmed |
+| :---: | :---: |
+| ![Required field hint](./screenshots/reservation-invalid.webp) | ![Booking confirmation card](./screenshots/reservation-success.webp) |
 
 **Footer with contacts and hours**
 
@@ -107,7 +116,7 @@ html-restaurant-website/
 
 - 🧱 **HTML5**, one page with anchor navigation.
 - 🎨 **Tailwind CSS** (Play CDN) with a custom config: orange `primary` color, `darkMode: 'class'`, a fade-in-up animation.
-- ⚙️ **Vanilla JavaScript:** theme toggle, mobile menu, back-to-top button, scroll animations, booking form handler.
+- ⚙️ **Vanilla JavaScript:** theme toggle, mobile menu, menu category filter, back-to-top button, scroll animations, booking form handler.
 - 🔣 **Font Awesome 6** icons, **Playfair Display** + **Inter** fonts.
 
 ## 🤝 Contributing
