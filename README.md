@@ -1,190 +1,145 @@
-# 🍽️ Frontend Restaurant Website
+# 🍽️ Gourmet — HTML Restaurant Website
 
-Welcome to the **Frontend Restaurant Website** project — a modern, responsive, and visually appealing restaurant landing page designed to showcase food, services, and restaurant branding.
+A one-page landing site for **Gourmet**, a fictional fine-dining restaurant. 🍷 It has a full-screen hero, an "Our Story" block, a signature menu with prices, a photo gallery, guest reviews, a table-booking form and a footer with contacts and opening hours. Light and dark themes are included. 🌙
 
-This project focuses on delivering an elegant user experience with beautiful layouts, engaging animations, and a fully responsive design.
+One `index.html` file: **HTML + Tailwind CSS (CDN) + a little vanilla JavaScript.** No build step. ⚡
 
----
+<p align="left">
+  <img src="https://img.shields.io/badge/HTML5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS">
+  <img src="https://img.shields.io/badge/JavaScript-%23F7DF1C.svg?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/Font_Awesome-339AF0?style=for-the-badge&logo=fontawesome&logoColor=white" alt="Font Awesome">
+  <img src="https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge" alt="MIT License">
+</p>
 
-## 🖼️ Previews
+## 📚 Table of Contents
 
-Here is a glimpse of the website's elegant design across different sections:
+- [✨ Features](#-features)
+- [📸 Screenshots](#-screenshots)
+- [🧭 Page Sections](#-page-sections)
+- [🚀 Getting Started](#-getting-started)
+- [🗂 Structure](#-structure)
+- [🛠 Tech Stack](#-tech-stack)
+- [🤝 Contributing](#-contributing)
+- [📄 License](#-license)
+- [📬 Connect with Me](#-connect-with-me)
 
-### 🏠 Hero Section
+## ✨ Features
 
-![Hero Section Preview](./images/preview.png)
+- 🖼️ **Full-screen hero** with a dark photo overlay and two calls to action: *View Menu* and *Book a Table*.
+- 👨‍🍳 **Our Story** block with a dish photo, three highlights and a "years of excellence" badge.
+- 📋 **Signature menu:** six dish cards with photo, name, price and a short description.
+- 📷 **Gallery** of four restaurant photos with a soft zoom on hover.
+- ⭐ **Guest reviews** with star ratings.
+- 📅 **Table-booking form:** name, phone, date, time, number of guests and special requests, with required-field checks in the browser.
+- 🌙 **Light / dark theme:** follows the system setting on the first visit, the choice is saved in `localStorage`.
+- 📱 **Responsive:** a hamburger menu on phones, one-column cards at 390 px.
+- 🎞️ **Scroll animations:** sections fade in as they enter the screen (`IntersectionObserver`), plus a *back to top* button.
 
-### 👨‍🍳 About Section
+## 📸 Screenshots
 
-![About Section Preview](./images/preview-2.png)
+### 🖥 Desktop
 
----
+| Hero (light) | Hero (dark) |
+| :---: | :---: |
+| ![Hero, light theme](./screenshots/hero.webp) | ![Hero, dark theme](./screenshots/hero-dark.webp) |
 
-## 🎯 Purpose
+| Our Story | Gallery |
+| :---: | :---: |
+| ![Our Story section](./screenshots/about.webp) | ![Gallery section](./screenshots/gallery.webp) |
 
-This project demonstrates the creation of a modern restaurant website with a focus on responsive design, user experience, and attractive visual presentation.
+| Signature menu (light) | Signature menu (dark) |
+| :---: | :---: |
+| ![Menu, light theme](./screenshots/menu.webp) | ![Menu, dark theme](./screenshots/menu-dark.webp) |
 
----
+| Guest reviews | Book a table |
+| :---: | :---: |
+| ![Reviews section](./screenshots/testimonials.webp) | ![Reservation form](./screenshots/reservation.webp) |
 
-## ✨ Key Features
+**Footer with contacts and hours**
 
-### 🎨 Modern Restaurant Design
+![Footer](./screenshots/footer.webp)
 
-- **Elegant UI:** Professional, restaurant-themed user interface.
-- **Visual Presentation:** Modern typography and attractive, premium color schemes.
+### 📱 Mobile (390 px)
 
-### 📱 Fully Responsive Layout
+| Hero | Open menu | Dishes | Booking form |
+| :---: | :---: | :---: | :---: |
+| ![Mobile hero](./screenshots/mobile-hero.webp) | ![Mobile navigation open](./screenshots/mobile-nav.webp) | ![Mobile menu cards](./screenshots/mobile-menu.webp) | ![Mobile booking form](./screenshots/mobile-reservation.webp) |
 
-- **Mobile-First:** Mobile-friendly design optimized for all devices.
-- **Cross-Platform:** Ensures a smooth experience across tablets, laptops, and desktops.
+## 🧭 Page Sections
 
-### 🍔 Food Menu & Gallery
+| Anchor | Section |
+| --- | --- |
+| `#home` | 🏠 Hero |
+| `#about` | 👨‍🍳 Our Story |
+| `#menu` | 📋 Signature menu |
+| `#gallery` | 📷 Gallery |
+| `#testimonials` | ⭐ Guest reviews |
+| `#reservation` | 📅 Book a table |
+| `#contact` | 📍 Footer: address, phone, e-mail, hours |
 
-- **Categorized Menus:** Beautiful food card layouts featuring categorized dishes and pricing.
-- **Interactive Gallery:** High-quality food showcase with responsive image grids and interactive hover effects.
-
-### 📅 Table Reservation & Contact
-
-- **Booking Interface:** User-friendly reservation form with date and time selection.
-- **Location Sync:** Contact information, restaurant address, and Google Maps integration.
-
-### 🌙 Dynamic Theming & Animations
-
-- **Dark/Light Mode:** Theme switching support with automatic system preference detection.
-- **Smooth Animations:** Engaging scroll animations, smooth hover effects, and interactive transitions.
-
-### 👨‍🍳 About & Social Proof
-
-- **Our Story:** Restaurant mission and chef introduction section.
-- **Testimonials:** Modern testimonial cards displaying customer reviews and ratings.
-
----
-
-## 📂 Website Sections
-
-The landing page is logically divided into the following sections for seamless navigation:
-
-- **Home**
-- **About**
-- **Menu**
-- **Special Dishes**
-- **Gallery**
-- **Testimonials**
-- **Reservation**
-- **Contact**
-
----
-
-## 🛠️ Technologies Used
-
-![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
-![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)
-![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1C)
-![Font Awesome](https://img.shields.io/badge/Font_Awesome-339AF0?style=for-the-badge&logo=fontawesome&logoColor=white)
-
-- **Responsive Design Principles**
-
----
-
-## ⚙️ Quick Start & Installation 📥
-
-Follow these simple steps to view the project locally:
-
-1. **Clone the Repository:**
+## 🚀 Getting Started
 
 ```bash
-   git clone https://github.com/iqbolshoh/html-restaurant-website.git
+git clone https://github.com/Iqbolshoh/html-restaurant-website.git
+cd html-restaurant-website
 ```
 
-2. **Navigate to the Directory:**
+Then either:
 
-```bash
-   cd html-restaurant-website
+- 🖱 open `index.html` in your browser, or
+- 🐍 serve the folder: `python3 -m http.server 8000` and visit <http://localhost:8000>, or
+- 🧩 use the **Live Server** extension in VS Code.
+
+An internet connection is needed: Tailwind CSS, Font Awesome, Google Fonts and the photos (Unsplash) load from CDNs.
+
+## 🗂 Structure
+
+```
+html-restaurant-website/
+├── index.html      # the whole site: markup, Tailwind config, custom CSS and JS
+├── screenshots/    # images used in this README
+├── LICENSE
+└── README.md
 ```
 
-3. **Run the Project:**
+## 🛠 Tech Stack
 
-- Open `index.html` directly in your browser.
-- Or use the **Live Server** extension in VS Code for live reloading.
-
----
-
-## 🖥 Technologies Used
-
-![HTML](https://img.shields.io/badge/HTML-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
-![CSS](https://img.shields.io/badge/CSS-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
-![Tawilwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-%23F7DF1C.svg?style=for-the-badge&logo=javascript&logoColor=black)
-
-## 📜 License
-
-This project is open-source and available under the **MIT License**.
+- 🧱 **HTML5**, one page with anchor navigation.
+- 🎨 **Tailwind CSS** (Play CDN) with a custom config: orange `primary` color, `darkMode: 'class'`, a fade-in-up animation.
+- ⚙️ **Vanilla JavaScript:** theme toggle, mobile menu, back-to-top button, scroll animations, booking form handler.
+- 🔣 **Font Awesome 6** icons, **Playfair Display** + **Inter** fonts.
 
 ## 🤝 Contributing
 
-🎯 Contributions are welcome! If you have suggestions or want to enhance the project, feel free to fork the repository and submit a pull request.
+Contributions are welcome! 💡 A few ideas:
+
+- 🗺 an embedded map in the footer;
+- 🌍 Uzbek and Russian versions of the page;
+- 📨 sending the booking form to a real backend or a Telegram bot.
+
+1. Fork the repository.
+2. Create a branch: `git checkout -b feature/my-idea`.
+3. Commit, push and open a pull request.
+
+## 📄 License
+
+[MIT](LICENSE) © 2026 Iqbolshoh Ilhomjonov. Photos: [Unsplash](https://unsplash.com).
 
 ## 📬 Connect with Me
 
-💬 I love meeting new people and discussing tech, business, and creative ideas. Let’s connect! You can reach me on these platforms:
+💬 I love meeting new people and discussing tech, business, and creative ideas. Let's connect! You can reach me on these platforms:
 
 <div align="center">
-  <table>
-    <tr>
-      <td>
-        <a href="https://iqbolshoh.uz" target="_blank">
-          <img src="https://img.icons8.com/color/48/domain.png" 
-               height="40" width="40" alt="Website" title="Website" />
-        </a>
-      </td>
-      <td>
-        <a href="mailto:iilhomjonov777@gmail.com" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/gmail.svg"
-               height="40" width="40" alt="Email" title="Email" />
-        </a>
-      </td>
-      <td>
-        <a href="https://github.com/iqbolshoh" target="_blank">
-          <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/github.svg"
-               height="40" width="40" alt="GitHub" title="GitHub" />
-        </a>
-      </td>
-      <td>
-        <a href="https://www.linkedin.com/in/iqbolshoh/" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/linkedin.svg"
-               height="40" width="40" alt="LinkedIn" title="LinkedIn" />
-        </a>
-      </td>
-      <td>
-        <a href="https://t.me/iqbolshoh_777" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/telegram.svg"
-               height="40" width="40" alt="Telegram" title="Telegram" />
-        </a>
-      </td>
-      <td>
-        <a href="https://wa.me/998997799333" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/whatsapp.svg"
-               height="40" width="40" alt="WhatsApp" title="WhatsApp" />
-        </a>
-      </td>
-      <td>
-        <a href="https://instagram.com/iqbolshoh_777" target="_blank">
-          <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg"
-               height="40" width="40" alt="Instagram" title="Instagram" />
-        </a>
-      </td>
-      <td>
-        <a href="https://x.com/iqbolshoh_777" target="_blank">
-          <img src="https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white"
-               height="40" width="40" alt="X" title="X (Twitter)" />
-        </a>
-      </td>
-      <td>
-        <a href="https://www.youtube.com/@Iqbolshoh_777" target="_blank">
-          <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/youtube.svg"
-               height="40" width="40" alt="YouTube" title="YouTube" />
-        </a>
-      </td>
-    </tr>
-  </table>
+
+[![Website](https://img.shields.io/badge/Website-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://iqbolshoh.uz)
+[![Gmail](https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:iilhomjonov777@gmail.com)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/iqbolshoh)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/iqbolshoh)
+[![Telegram](https://img.shields.io/badge/Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/+998997799333)
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/998997799333)
+[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/iqbolshoh.dev)
+[![X](https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/iqbolshoh_dev)
+[![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@iqbolshoh_dev)
+
 </div>
